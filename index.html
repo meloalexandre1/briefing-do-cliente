@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Briefing do Cliente — Mundo Empreendedor</title>
+<meta name="description" content="Briefing completo do cliente em 9 blocos: empresa, oferta, público, concorrência, posicionamento, canais, comercial, metas e materiais. Ferramenta do Mundo Empreendedor.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700&family=Playfair+Display:ital,wght@1,500;1,600&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#0B1423;--blue:#174BDE;--blue-light:#7FA6FF;--off:#F5F5F2;--grey:#D9DEE5;--muted:#9AA7BC;--green:#1FA855;--amber:#E8A33D}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Manrope','Montserrat',sans-serif;background:var(--navy);color:var(--off);min-height:100vh}
+.wrap{max-width:980px;margin:0 auto;padding:28px 20px 72px}
+header{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;margin-bottom:36px}
+.brand{font-family:'Montserrat',sans-serif;font-weight:700;font-size:15px;line-height:1.35}
+.brand small{display:block;font-weight:500;color:var(--muted);font-size:13px}
+.brand .rule{width:44px;height:3px;background:var(--blue);margin-top:8px;border-radius:2px}
+.tag{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--blue-light);border:1px solid rgba(127,166,255,.4);padding:6px 12px;border-radius:999px;white-space:nowrap;font-weight:600}
+.ctx{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--blue-light);font-weight:700;margin-bottom:14px}
+h1{font-family:'Montserrat',sans-serif;font-size:clamp(32px,6vw,54px);font-weight:800;line-height:1.08;letter-spacing:-.01em}
+h1 em,h2 em{font-family:'Playfair Display',serif;font-style:italic;font-weight:600;color:var(--blue-light)}
+.lead{color:var(--grey);font-size:17px;line-height:1.65;margin:18px 0 8px;max-width:680px}
+.btn{display:inline-block;background:var(--blue);color:#fff;border:none;border-radius:12px;padding:15px 24px;font-family:'Montserrat',sans-serif;font-size:15px;font-weight:700;cursor:pointer;transition:transform .15s,background .15s;text-decoration:none;text-align:center}
+.btn:hover{background:#2B5FEE;transform:translateY(-1px)}
+.btn.ghost{background:transparent;border:1px solid rgba(217,222,229,.35);color:var(--off)}
+.btn.whats{background:var(--green)} .btn.whats:hover{background:#25C05F}
+.btn.small{padding:9px 14px;font-size:13px;border-radius:10px}
+.btn.danger{background:transparent;border:1px solid rgba(232,120,120,.5);color:#F0A3A3}
+.toolbar{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}
+.card{background:rgba(255,255,255,.04);border:1px solid rgba(217,222,229,.14);border-radius:20px;padding:26px;margin-top:24px}
+.card h2{font-family:'Montserrat',sans-serif;font-size:22px;font-weight:800}
+.saved-list{display:grid;gap:12px;margin-top:18px}
+.saved{display:flex;justify-content:space-between;align-items:center;gap:14px;background:rgba(255,255,255,.04);border:1px solid rgba(217,222,229,.16);border-radius:16px;padding:16px 18px;flex-wrap:wrap}
+.saved b{font-size:16px}
+.saved .sub{color:var(--muted);font-size:13px;margin-top:3px}
+.saved .ops{display:flex;gap:8px;flex-wrap:wrap}
+.pill{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:4px 10px;border-radius:999px;border:1px solid rgba(232,163,61,.55);color:var(--amber);margin-left:8px;vertical-align:2px}
+.pill.done{border-color:rgba(31,168,85,.6);color:#4BD07F}
+.empty{color:var(--muted);line-height:1.6;margin-top:14px}
+.progress-wrap{position:sticky;top:0;z-index:20;background:rgba(11,20,35,.94);backdrop-filter:blur(8px);padding:14px 0 12px;margin-top:26px;border-bottom:1px solid rgba(217,222,229,.12)}
+.progress-meta{display:flex;justify-content:space-between;gap:12px;color:var(--muted);font-size:13px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;flex-wrap:wrap}
+.progress-meta b{color:var(--off)}
+.progress{height:8px;background:rgba(255,255,255,.1);border-radius:99px;overflow:hidden;margin-top:9px}
+.progress i{display:block;height:100%;background:linear-gradient(90deg,var(--blue),var(--blue-light));border-radius:99px;transition:width .35s}
+.saved-note{color:var(--muted);font-size:12px;margin-top:7px;min-height:16px}
+.nav{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+.nav a{color:var(--grey);text-decoration:none;font-size:13px;font-weight:600;border:1px solid rgba(217,222,229,.22);padding:7px 12px;border-radius:999px}
+.nav a:hover{border-color:var(--blue-light);color:var(--off)}
+.block{scroll-margin-top:110px}
+.block-head{display:flex;gap:16px;align-items:flex-start}
+.block-num{font-family:'Montserrat',sans-serif;font-size:34px;font-weight:800;color:transparent;-webkit-text-stroke:1.5px var(--blue-light);line-height:1;min-width:52px}
+.block-head h2{font-size:clamp(21px,3.4vw,27px)}
+.block-head p{color:var(--muted);line-height:1.6;margin-top:5px;font-size:14.5px}
+.block-count{margin-left:auto;color:var(--muted);font-size:12.5px;font-weight:700;white-space:nowrap;padding-top:6px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:22px}
+@media(max-width:680px){.grid{grid-template-columns:1fr}.block-num{min-width:40px;font-size:27px}}
+.field.wide{grid-column:1/-1}
+label{display:block;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:700;line-height:1.45}
+input,select,textarea{width:100%;margin-top:8px;background:rgba(255,255,255,.06);border:1px solid rgba(217,222,229,.25);border-radius:12px;padding:13px 15px;color:var(--off);font-family:inherit;font-size:15.5px;outline:none;line-height:1.5}
+textarea{min-height:86px;resize:vertical}
+select option{color:#0B1423}
+input:focus,select:focus,textarea:focus{border-color:var(--blue-light)}
+input::placeholder,textarea::placeholder{color:#6E7C93}
+.notice{border:1px solid rgba(127,166,255,.4);background:rgba(23,75,222,.12);border-radius:14px;padding:16px 18px;line-height:1.65;color:var(--grey);margin-top:20px;font-size:14.5px}
+.notice b{color:var(--off)}
+.checklist{margin-top:16px;display:grid;gap:9px;color:var(--grey);line-height:1.55;font-size:14.5px}
+.checklist li{list-style:none;padding-left:26px;position:relative}
+.checklist li:before{content:"▸";position:absolute;left:4px;color:var(--blue-light);font-weight:800}
+.actions{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:28px}
+@media(max-width:640px){.actions{grid-template-columns:1fr}}
+.hidden{display:none!important}
+footer{margin-top:52px;color:var(--muted);font-size:13px;text-align:center;line-height:1.7;letter-spacing:.06em}
+/* resumo */
+.sum-block{margin-top:26px}
+.sum-block h3{font-family:'Montserrat',sans-serif;font-size:18px;font-weight:800;border-bottom:2px solid var(--blue);padding-bottom:8px}
+.sum-row{display:grid;grid-template-columns:250px 1fr;gap:16px;padding:11px 0;border-bottom:1px solid rgba(217,222,229,.12)}
+.sum-row .k{color:var(--muted);font-size:13px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;line-height:1.5}
+.sum-row .v{line-height:1.65;white-space:pre-wrap;word-break:break-word}
+@media(max-width:640px){.sum-row{grid-template-columns:1fr;gap:4px}}
+.print-head{display:none}
+@media print{
+  @page{size:A4;margin:16mm 14mm}
+  body{background:#fff;color:#0B1423}
+  .wrap{max-width:100%;padding:0}
+  header,.toolbar,.progress-wrap,.nav,.actions,footer .noprint,#home,.no-print{display:none!important}
+  #form-view{display:none!important}
+  #summary{display:block!important}
+  .print-head{display:block;margin-bottom:22px}
+  .print-head .brand{color:#0B1423;font-size:17px}
+  .print-head .rule{width:56px;height:4px;background:#174BDE;margin:10px 0;border-radius:2px}
+  .print-head .sub{color:#3A465C;font-size:13px}
+  h1 em,h2 em{color:#174BDE}
+  .lead{color:#3A465C}
+  .sum-block{break-inside:avoid-page}
+  .sum-row{border-color:#D9DEE5}
+  .sum-row .k{color:#5A6B84}
+  .card{background:#F5F5F2;border-color:#D9DEE5}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div class="brand">Mundo Empreendedor<small>@mundoempreendedor.hub</small><div class="rule"></div></div>
+  <div class="tag">Ferramenta de estratégia</div>
+</header>
+
+<section id="home">
+  <div class="ctx">Briefing · 9 blocos · salva sozinho</div>
+  <h1>Briefing do <em>Cliente</em></h1>
+  <p class="lead">Tudo que o Mundo precisa saber para pensar estratégia sem achismo: empresa, oferta, público, concorrência, posicionamento, canais, comercial, metas e materiais. Preencha no seu ritmo — cada resposta salva automaticamente neste aparelho.</p>
+  <div class="toolbar">
+    <button class="btn" id="new-btn">+ Novo briefing</button>
+    <button class="btn ghost hidden" id="continue-btn">Continuar o atual</button>
+  </div>
+  <div class="card">
+    <h2>Briefings salvos</h2>
+    <div class="saved-list" id="saved-list"></div>
+    <p class="empty hidden" id="saved-empty">Nenhum briefing salvo ainda. Comece pelo botão acima — o primeiro bloco leva menos de cinco minutos.</p>
+  </div>
+</section>
+
+<section id="form-view" class="hidden">
+  <div class="ctx">Briefing do Cliente</div>
+  <h1 id="form-title">Novo <em>briefing</em></h1>
+  <div class="progress-wrap">
+    <div class="progress-meta"><span id="progress-label">0 de 0 campos</span><span><b id="progress-pct">0%</b> preenchido</span><span id="status-label">Rascunho</span></div>
+    <div class="progress"><i id="progress-bar" style="width:0%"></i></div>
+    <div class="saved-note" id="saved-note">Salvamento automático ativado neste aparelho.</div>
+    <nav class="nav" id="block-nav"></nav>
+  </div>
+  <form id="briefing-form" autocomplete="off"></form>
+  <div class="actions no-print">
+    <button class="btn" id="summary-btn" type="button">Ver resumo final</button>
+    <button class="btn ghost" id="toggle-status" type="button">Marcar como completo</button>
+    <button class="btn ghost" id="back-home" type="button">← Voltar aos briefings</button>
+    <button class="btn danger" id="delete-current" type="button">Excluir este briefing</button>
+  </div>
+</section>
+
+<section id="summary" class="hidden">
+  <div class="print-head">
+    <div class="brand">Mundo Empreendedor</div>
+    <div class="rule"></div>
+    <div class="sub">Negócios conectados. Crescimento com direção. · Briefing do Cliente</div>
+  </div>
+  <div class="ctx">Resumo final</div>
+  <h1 id="sum-title">Briefing</h1>
+  <p class="lead" id="sum-lead"></p>
+  <div id="sum-body"></div>
+  <div class="actions no-print">
+    <button class="btn" id="pdf-btn" type="button">Baixar PDF / Imprimir</button>
+    <a class="btn whats" id="whats-btn" target="_blank" rel="noopener">Compartilhar no WhatsApp</a>
+    <button class="btn ghost" id="edit-btn" type="button">← Voltar a editar</button>
+  </div>
+</section>
+
+<footer>
+  <div class="noprint">Mundo Empreendedor · Negócios conectados. Crescimento com direção.</div>
+  <div>SERVIR · ENTREGAR · PERTENCER</div>
+</footer>
+</div>
+
+<script>
+"use strict";
+/* Campos: [id, rótulo, tipo, placeholder|opções, largo?] */
+const SIM_NAO=["","Sim","Não","Parcialmente","Não sei"];
+const BLOCOS=[
+{titulo:"Empresa e história",desc:"Quem é a empresa, quem decide e em que momento ela está.",campos:[
+ ["empresa","Nome da empresa","text","Como a empresa se chama (nome fantasia)"],
+ ["responsavel","Responsável pelo briefing","text","Nome de quem está respondendo"],
+ ["cargo","Cargo do responsável","text","Ex.: sócio, gerente comercial"],
+ ["whatsapp","WhatsApp de contato","tel","(00) 00000-0000"],
+ ["email","E-mail de contato","email","nome@empresa.com.br"],
+ ["cidade","Cidade / UF","text","Onde a empresa está"],
+ ["segmento","Segmento","select",["","Comércio","Serviços","Indústria","Saúde e bem-estar","Educação","Imobiliário","Alimentação","Tecnologia","Financeiro","Outro"]],
+ ["tempo_mercado","Tempo de mercado","select",["","Menos de 1 ano","1 a 3 anos","3 a 5 anos","5 a 10 anos","Mais de 10 anos"]],
+ ["historia","História da empresa","textarea","Como nasceu, marcos importantes, o que já deu certo e o que já deu errado.",1],
+ ["momento_atual","Momento atual","textarea","Em que pé a empresa está hoje? Crescendo, estável, apertada, em virada?",1]
+]},
+{titulo:"Produto, serviço e oferta",desc:"O que é vendido, por quanto e com que capacidade de entrega.",campos:[
+ ["produtos","Principais produtos / serviços","textarea","Liste tudo que a empresa vende hoje.",1],
+ ["carro_chefe","Produto ou serviço carro-chefe","text","O que mais vende ou mais dá margem"],
+ ["ticket_medio","Ticket médio (R$)","number","Ex.: 350"],
+ ["faixa_precos","Faixa de preços","text","Do item mais barato ao mais caro"],
+ ["forma_entrega","Como a entrega acontece","select",["","Presencial","Online","Híbrido (presencial + online)","Delivery / envio","Na casa do cliente"]],
+ ["capacidade","Capacidade de atendimento","text","Quantos clientes consegue atender por mês sem perder qualidade?"],
+ ["sazonalidade","Sazonalidade","textarea","Meses fortes e fracos, datas que movem a venda.",1],
+ ["condicoes","Garantias e condições","textarea","Garantia, parcelamento, troca, suporte pós-venda — o que reduz o risco de comprar.",1]
+]},
+{titulo:"Público e mercado",desc:"Para quem a empresa vende de verdade — e para quem não quer vender.",campos:[
+ ["publico_principal","Público principal","textarea","Quem compra hoje? Descreva como pessoa, não como estatística.",1],
+ ["perfil","Perfil (idade, renda, profissão)","text","Ex.: mulheres 30–45, renda média, empreendedoras"],
+ ["regiao","Região de atuação","text","Bairro, cidade, estado ou Brasil inteiro?"],
+ ["dor_principal","Maior dor desse público","textarea","O problema que tira o sono dele — nas palavras dele.",1],
+ ["desejo","Maior desejo desse público","textarea","O que ele quer alcançar comprando de você?",1],
+ ["comportamento_compra","Como ele decide a compra","textarea","Pesquisa onde? Compara o quê? Decide sozinho ou com alguém? Demora quanto?",1],
+ ["cliente_ideal","Cliente ideal","textarea","Se pudesse clonar um cliente, quem seria e por quê?",1],
+ ["quem_evitar","Quem NÃO é cliente","textarea","Perfil que dá prejuízo, dor de cabeça ou não valoriza.",1],
+ ["tamanho_mercado","Tamanho percebido do mercado","select",["","Pequeno e local","Médio, com espaço para crescer","Grande e disputado","Não sei estimar"]]
+]},
+{titulo:"Concorrência",desc:"Contra quem a empresa disputa a atenção e o bolso do cliente.",campos:[
+ ["concorrentes_diretos","Concorrentes diretos","textarea","Nomes e, se souber, @ do Instagram ou site de cada um.",1],
+ ["concorrentes_indiretos","Concorrentes indiretos","textarea","Quem resolve a mesma dor de outro jeito (inclusive o “não fazer nada”).",1],
+ ["precos_concorrencia","Preços da concorrência","textarea","Quanto cobram pelo comparável ao seu carro-chefe?",1],
+ ["concorrencia_bem","O que eles fazem bem","textarea","Seja honesto: onde eles ganham de você hoje?",1],
+ ["concorrencia_falha","Onde eles falham","textarea","Reclamações recorrentes, buracos que ninguém cobre.",1],
+ ["referencias","Referências que admira","textarea","Empresas (do ramo ou não) cuja comunicação ou operação você admira.",1]
+]},
+{titulo:"Posicionamento e diferenciais",desc:"Como a empresa quer ser lembrada — e a prova de que merece.",campos:[
+ ["como_percebida","Como quer ser percebida","textarea","Se o cliente descrevesse a empresa em uma frase, qual seria?",1],
+ ["diferenciais","Diferenciais reais","textarea","O que só você faz, ou faz de um jeito que o concorrente não copia fácil.",1],
+ ["prova_social","Provas e resultados","textarea","Números, cases, depoimentos, prêmios, tempo de estrada — o que sustenta a promessa.",1],
+ ["valores","Valores inegociáveis","textarea","O que a empresa não faz nem por dinheiro.",1],
+ ["tom_voz","Tom de voz desejado","select",["","Direto e provocativo","Acolhedor e próximo","Técnico e autoridade","Leve e bem-humorado","Premium e sofisticado","Popular e acessível"]],
+ ["mensagem_atual","Mensagem / slogan atual","text","Se existir. Se não, deixe em branco."],
+ ["nunca_dizer","O que nunca dizer ou mostrar","textarea","Temas, palavras, imagens e promessas proibidas.",1]
+]},
+{titulo:"Canais e presença digital",desc:"Onde a empresa aparece hoje e o que já funciona.",campos:[
+ ["site","Site","url","https://… (se tiver)"],
+ ["instagram","Instagram","text","@daempresa"],
+ ["outras_redes","Outras redes e canais","textarea","Facebook, TikTok, YouTube, LinkedIn, WhatsApp Business — com @ ou link.",1],
+ ["google_negocio","Google Meu Negócio","select",SIM_NAO],
+ ["trafego_pago","Já investe em tráfego pago?","select",["","Sim, com regularidade","Já testei algumas vezes","Nunca investi","Tive agência/freelancer antes"]],
+ ["investimento_ads","Investimento mensal em anúncios (R$)","number","Ex.: 1500"],
+ ["conteudo_freq","Frequência de conteúdo hoje","select",["","Diário","Algumas vezes por semana","Uma vez por semana","Esporádico","Parado há meses"]],
+ ["base_contatos","Tamanho da base de contatos","number","Clientes + leads com telefone/e-mail (aproximado)"],
+ ["canais_que_vendem","Canais que mais trazem clientes","textarea","Indicação, Instagram, Google, porta da loja… em ordem de importância.",1],
+ ["materiais_atuais","Materiais que já existem","textarea","Apresentação, catálogo, cardápio, vídeos, fotos profissionais…",1]
+]},
+{titulo:"Comercial e funil atual",desc:"Como o interesse vira venda — e onde ele vaza.",campos:[
+ ["como_chegam","Como os clientes chegam hoje","textarea","O caminho real, do primeiro contato ao pagamento.",1],
+ ["etapas_venda","Etapas da venda","textarea","Ex.: chama no WhatsApp → orçamento → visita → proposta → fechamento.",1],
+ ["equipe_comercial","Tamanho da equipe comercial","number","Quantas pessoas vendem (incluindo o dono)"],
+ ["tempo_resposta","Tempo médio de resposta","select",["","Minutos","Poucas horas","No mesmo dia","Dia seguinte ou mais","Não sei"]],
+ ["taxa_conversao","Taxa de conversão aproximada (%)","number","De cada 100 interessados, quantos compram?"],
+ ["objecoes","Objeções mais ouvidas","textarea","“Tá caro”, “vou pensar”, “meu marido decide”… as frases reais.",1],
+ ["crm","Usa CRM ou controle de leads?","select",["","CRM profissional","Planilha","WhatsApp e memória","Nenhum controle"]],
+ ["followup","Faz follow-up com quem não comprou?","select",["","Sim, com processo definido","Às vezes, quando lembro","Não faço"]],
+ ["pos_venda","Pós-venda e recompra","textarea","O que acontece depois que o cliente compra? Ele volta? Indica?",1]
+]},
+{titulo:"Metas e indicadores",desc:"Onde a empresa quer chegar e como vamos saber que chegou.",campos:[
+ ["meta_faturamento","Meta de faturamento mensal (R$)","number","Ex.: 80000"],
+ ["prazo_meta","Prazo da meta","select",["","30 dias","90 dias","6 meses","12 meses","Mais de 12 meses"]],
+ ["meta_clientes","Meta de novos clientes / mês","number","Ex.: 40"],
+ ["indicadores","Indicadores que acompanha hoje","textarea","Faturamento, ticket, conversão, custo por lead… o que é olhado e com que frequência.",1],
+ ["orcamento_marketing","Orçamento mensal de marketing (R$)","number","Total disponível, incluindo anúncios e produção"],
+ ["maior_gargalo","Maior gargalo hoje","textarea","Se resolvesse UMA coisa, o que destravava o resto?",1],
+ ["sucesso_90","Sucesso em 90 dias é…","textarea","Descreva a foto: o que precisa ter acontecido para dizer “valeu a pena”?",1]
+]},
+{titulo:"Acessos e materiais",desc:"O que enviar para o Mundo começar — sem senha, nunca.",campos:[
+ ["tem_identidade","Logo e identidade visual","select",["","Tenho arquivos editáveis (vetor)","Tenho só imagem (PNG/JPG)","Não tenho / precisa criar"]],
+ ["tem_fotos","Fotos e vídeos da empresa","select",["","Tenho material profissional","Tenho material do celular","Quase nada utilizável"]],
+ ["tem_depoimentos","Depoimentos de clientes","select",["","Tenho vários registrados","Tenho poucos","Não tenho registrados"]],
+ ["tem_lista","Lista de clientes para reativação","select",["","Tenho organizada (planilha/CRM)","Tenho espalhada (celular, caderno)","Não tenho"]],
+ ["responsavel_acessos","Quem vai liberar os acessos","text","Nome de quem convida o Mundo como parceiro/admin nas contas"],
+ ["observacoes","Observações finais","textarea","Algo importante que não foi perguntado?",1]
+]}
+];
+const TOTAL_CAMPOS=BLOCOS.reduce((s,b)=>s+b.campos.length,0);
+const KEY="mundo.briefings.v1";
+const $=id=>document.getElementById(id);
+const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+let briefings=load(),atualId=null,saveTimer=null;
+
+function load(){try{const v=JSON.parse(localStorage.getItem(KEY));return Array.isArray(v)?v:[];}catch(e){return[];}}
+function persist(){try{localStorage.setItem(KEY,JSON.stringify(briefings));}catch(e){}}
+function atual(){return briefings.find(b=>b.id===atualId)||null;}
+function preenchidos(b){return BLOCOS.reduce((s,bl)=>s+bl.campos.filter(c=>String((b.dados||{})[c[0]]||"").trim()!=="").length,0);}
+function pct(b){return TOTAL_CAMPOS?Math.round(preenchidos(b)/TOTAL_CAMPOS*100):0;}
+function nomeEmpresa(b){return String((b.dados||{}).empresa||"").trim()||"Empresa sem nome";}
+function fmtData(ts){return new Date(ts).toLocaleDateString("pt-BR")+" às "+new Date(ts).toLocaleTimeString("pt-BR",{hour:"2-digit",minute:"2-digit"});}
+
+function mostrar(id){["home","form-view","summary"].forEach(s=>$(s).classList.toggle("hidden",s!==id));window.scrollTo({top:0,behavior:"smooth"});}
+
+function renderSaved(){
+  const list=$("saved-list");list.innerHTML="";
+  const ordenados=[...briefings].sort((a,b)=>b.atualizadoEm-a.atualizadoEm);
+  $("saved-empty").classList.toggle("hidden",ordenados.length>0);
+  $("continue-btn").classList.toggle("hidden",!atual());
+  ordenados.forEach(b=>{
+    const div=document.createElement("div");div.className="saved";
+    const done=b.status==="completo";
+    div.innerHTML=`<div><b>${esc(nomeEmpresa(b))}</b><span class="pill${done?" done":""}">${done?"Completo":"Rascunho"}</span>
+      <div class="sub">${pct(b)}% preenchido · atualizado em ${fmtData(b.atualizadoEm)}</div></div>
+      <div class="ops"><button class="btn small" data-open="${b.id}">Abrir / editar</button>
+      <button class="btn small ghost" data-summary="${b.id}">Resumo</button>
+      <button class="btn small danger" data-del="${b.id}">Excluir</button></div>`;
+    list.appendChild(div);
+  });
+  list.querySelectorAll("[data-open]").forEach(btn=>btn.onclick=()=>abrir(btn.dataset.open));
+  list.querySelectorAll("[data-summary]").forEach(btn=>btn.onclick=()=>{atualId=btn.dataset.summary;renderSummary();mostrar("summary");});
+  list.querySelectorAll("[data-del]").forEach(btn=>btn.onclick=()=>excluir(btn.dataset.del));
+}
+
+function novo(){
+  const b={id:"b"+Date.now().toString(36)+Math.random().toString(36).slice(2,7),status:"rascunho",dados:{},criadoEm:Date.now(),atualizadoEm:Date.now()};
+  briefings.push(b);persist();abrir(b.id);
+}
+function excluir(id){
+  const b=briefings.find(x=>x.id===id);if(!b)return;
+  if(!confirm("Excluir o briefing de “"+nomeEmpresa(b)+"”? Essa ação não tem volta."))return;
+  briefings=briefings.filter(x=>x.id!==id);
+  if(atualId===id)atualId=null;
+  persist();renderSaved();mostrar("home");
+}
+function abrir(id){
+  atualId=id;const b=atual();if(!b)return;
+  buildForm(b);updateProgress();mostrar("form-view");
+}
+
+function campoHTML(c){
+  const [id,rotulo,tipo,extra,largo]=c;
+  let controle;
+  if(tipo==="textarea")controle=`<textarea id="f-${id}" data-campo="${id}" placeholder="${esc(extra||"")}"></textarea>`;
+  else if(tipo==="select")controle=`<select id="f-${id}" data-campo="${id}">`+extra.map(o=>`<option value="${esc(o)}">${o?esc(o):"Selecione…"}</option>`).join("")+"</select>";
+  else controle=`<input type="${tipo}" id="f-${id}" data-campo="${id}" placeholder="${esc(extra||"")}"${tipo==="number"?' min="0" inputmode="decimal"':""}>`;
+  return `<div class="field${largo?" wide":""}"><label for="f-${id}">${esc(rotulo)}</label>${controle}</div>`;
+}
+
+function buildForm(b){
+  const form=$("briefing-form");form.innerHTML="";
+  const nav=$("block-nav");nav.innerHTML="";
+  BLOCOS.forEach((bloco,i)=>{
+    const a=document.createElement("a");a.href="#bloco-"+(i+1);a.textContent=(i+1)+". "+bloco.titulo;nav.appendChild(a);
+    const sec=document.createElement("section");sec.className="card block";sec.id="bloco-"+(i+1);
+    let extra="";
+    if(i===8){
+      extra=`<div class="notice"><b>Nunca envie senhas.</b> Acesso se libera por convite: o Mundo entra como parceiro/admin nas contas (Meta, Google, site) e sai quando o trabalho termina. Senha compartilhada é risco para a sua empresa — e a gente não trabalha assim.
+      <ul class="checklist">
+        <li>Logo e identidade visual (arquivos originais, se tiver)</li>
+        <li>Fotos e vídeos da empresa, equipe, produtos e bastidores</li>
+        <li>Depoimentos, avaliações e prints de clientes satisfeitos</li>
+        <li>Lista de clientes e leads (planilha ou exportação do CRM)</li>
+        <li>Convite de acesso: Instagram/Facebook (Meta Business), Google Meu Negócio, Google Analytics e site</li>
+        <li>Apresentações, catálogos, cardápios e propostas atuais</li>
+      </ul></div>`;
+    }
+    sec.innerHTML=`<div class="block-head"><div class="block-num">${String(i+1).padStart(2,"0")}</div>
+      <div><h2>${esc(bloco.titulo)}</h2><p>${esc(bloco.desc)}</p></div>
+      <div class="block-count" id="count-${i}"></div></div>
+      ${extra}<div class="grid">${bloco.campos.map(campoHTML).join("")}</div>`;
+    form.appendChild(sec);
+  });
+  form.querySelectorAll("[data-campo]").forEach(el=>{
+    el.value=(b.dados||{})[el.dataset.campo]||"";
+    el.addEventListener("input",()=>onInput(el));
+    el.addEventListener("change",()=>onInput(el));
+  });
+  $("form-title").innerHTML=nomeEmpresa(b)==="Empresa sem nome"?'Novo <em>briefing</em>':"Briefing · <em>"+esc(nomeEmpresa(b))+"</em>";
+  $("toggle-status").textContent=b.status==="completo"?"Voltar para rascunho":"Marcar como completo";
+}
+
+function onInput(el){
+  const b=atual();if(!b)return;
+  b.dados[el.dataset.campo]=el.value;
+  b.atualizadoEm=Date.now();
+  clearTimeout(saveTimer);
+  $("saved-note").textContent="Salvando…";
+  saveTimer=setTimeout(()=>{persist();$("saved-note").textContent="Salvo automaticamente às "+new Date().toLocaleTimeString("pt-BR",{hour:"2-digit",minute:"2-digit",second:"2-digit"})+" neste aparelho.";},350);
+  if(el.dataset.campo==="empresa")$("form-title").innerHTML=el.value.trim()?"Briefing · <em>"+esc(el.value.trim())+"</em>":'Novo <em>briefing</em>';
+  updateProgress();
+}
+function updateProgress(){
+  const b=atual();if(!b)return;
+  const n=preenchidos(b),p=pct(b);
+  $("progress-label").textContent=n+" de "+TOTAL_CAMPOS+" campos";
+  $("progress-pct").textContent=p+"%";
+  $("progress-bar").style.width=p+"%";
+  $("status-label").textContent=b.status==="completo"?"Completo":"Rascunho";
+  BLOCOS.forEach((bloco,i)=>{
+    const c=bloco.campos.filter(f=>String((b.dados||{})[f[0]]||"").trim()!=="").length;
+    const el=$("count-"+i);if(el)el.textContent=c+"/"+bloco.campos.length;
+  });
+}
+
+function valorFmt(id,v){
+  if(id==="ticket_medio"||id==="meta_faturamento"||id==="investimento_ads"||id==="orcamento_marketing"){
+    const n=Number(String(v).replace(",","."));
+    if(!isNaN(n)&&String(v).trim()!=="")return n.toLocaleString("pt-BR",{style:"currency",currency:"BRL",maximumFractionDigits:0});
+  }
+  if(id==="taxa_conversao")return v+"%";
+  return v;
+}
+function renderSummary(){
+  const b=atual();if(!b)return;
+  $("sum-title").innerHTML="Briefing · <em>"+esc(nomeEmpresa(b))+"</em>";
+  $("sum-lead").textContent="Status: "+(b.status==="completo"?"completo":"rascunho")+" · "+pct(b)+"% preenchido ("+preenchidos(b)+" de "+TOTAL_CAMPOS+" campos) · atualizado em "+fmtData(b.atualizadoEm)+".";
+  const body=$("sum-body");body.innerHTML="";
+  BLOCOS.forEach((bloco,i)=>{
+    const rows=bloco.campos.filter(c=>String((b.dados||{})[c[0]]||"").trim()!=="")
+      .map(c=>`<div class="sum-row"><div class="k">${esc(c[1])}</div><div class="v">${esc(valorFmt(c[0],b.dados[c[0]]))}</div></div>`).join("");
+    const sec=document.createElement("section");sec.className="sum-block";
+    sec.innerHTML=`<h3>${i+1}. ${esc(bloco.titulo)}</h3>`+(rows||'<div class="sum-row"><div class="k">—</div><div class="v" style="color:var(--muted)">Bloco ainda não preenchido.</div></div>');
+    body.appendChild(sec);
+  });
+  const d=b.dados||{};
+  const linhas=[
+    "Briefing do Cliente — Mundo Empreendedor",
+    "Empresa: "+nomeEmpresa(b)+(d.cidade?" ("+d.cidade+")":""),
+    d.segmento?"Segmento: "+d.segmento:"",
+    d.responsavel?"Responsável: "+d.responsavel+(d.cargo?" · "+d.cargo:""):"",
+    d.carro_chefe?"Carro-chefe: "+d.carro_chefe+(d.ticket_medio?" · ticket médio "+valorFmt("ticket_medio",d.ticket_medio):""):"",
+    d.dor_principal?"Maior dor do público: "+String(d.dor_principal).slice(0,220):"",
+    d.maior_gargalo?"Maior gargalo: "+String(d.maior_gargalo).slice(0,220):"",
+    d.meta_faturamento?"Meta: "+valorFmt("meta_faturamento",d.meta_faturamento)+"/mês"+(d.prazo_meta?" em "+d.prazo_meta:""):"",
+    "Preenchimento: "+pct(b)+"% ("+preenchidos(b)+"/"+TOTAL_CAMPOS+" campos) · status: "+(b.status==="completo"?"completo":"rascunho"),
+    "Resumo completo no PDF do briefing."
+  ].filter(Boolean);
+  $("whats-btn").href="https://wa.me/?text="+encodeURIComponent(linhas.join("\n"));
+}
+
+$("new-btn").onclick=novo;
+$("continue-btn").onclick=()=>{if(atual())abrir(atualId);};
+$("back-home").onclick=()=>{persist();renderSaved();mostrar("home");};
+$("summary-btn").onclick=()=>{persist();renderSummary();mostrar("summary");};
+$("edit-btn").onclick=()=>{if(atual())abrir(atualId);};
+$("delete-current").onclick=()=>{if(atualId)excluir(atualId);};
+$("toggle-status").onclick=()=>{
+  const b=atual();if(!b)return;
+  b.status=b.status==="completo"?"rascunho":"completo";
+  b.atualizadoEm=Date.now();persist();
+  $("toggle-status").textContent=b.status==="completo"?"Voltar para rascunho":"Marcar como completo";
+  updateProgress();
+};
+$("pdf-btn").onclick=()=>window.print();
+window.addEventListener("beforeprint",()=>{if(atual())renderSummary();});
+renderSaved();
+</script>
+</body>
+</html>
